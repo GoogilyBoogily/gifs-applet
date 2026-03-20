@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod api;
 mod app;
 mod config;
 mod i18n;

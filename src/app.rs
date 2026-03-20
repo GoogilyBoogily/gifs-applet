@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::time::Duration;
+
+use crate::api::GifData;
 use crate::config::Config;
 use cosmic::cosmic_config::{self, CosmicConfigEntry};
 use cosmic::iced::{window::Id, Limits, Subscription};
@@ -16,6 +19,8 @@ pub struct AppModel {
     popup: Option<Id>,
     /// Configuration data that persists between application runs.
     config: Config,
+    /// Stores the latest search query for debounce comparison.
+    pending_query: Option<String>,
 }
 
 /// Messages emitted by the application and its widgets.
@@ -24,6 +29,11 @@ pub enum Message {
     TogglePopup,
     PopupClosed(Id),
     UpdateConfig(Config),
+    SearchInput(String),
+    DebouncedSearch(String),
+    SearchResults(Vec<GifData>),
+    ThumbnailLoaded(String, cosmic::widget::image::Handle),
+    ThumbnailFailed(String, String),
 }
 
 /// Create a COSMIC application from the app model
@@ -151,6 +161,23 @@ impl cosmic::Application for AppModel {
                 if self.popup.as_ref() == Some(&id) {
                     self.popup = None;
                 }
+            }
+            Message::SearchInput(query) => {
+                self.pending_query = Some(query.clone());
+                return cosmic::task::future(async move {
+                    tokio::time::sleep(Duration::from_millis(400)).await;
+                    Message::DebouncedSearch(query)
+                })
+                .map(cosmic::Action::App);
+            }
+            Message::DebouncedSearch(query) => {
+                if self.pending_query.as_deref() == Some(&query) {
+                    self.pending_query = None;
+                    // Feature 3 will dispatch the actual API call here.
+                }
+            }
+            Message::SearchResults(_) | Message::ThumbnailLoaded(_, _) | Message::ThumbnailFailed(_, _) => {
+                // Stub handlers — Feature 3/4 will implement these.
             }
         }
         Task::none()
