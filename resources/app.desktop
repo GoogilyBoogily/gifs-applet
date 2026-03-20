@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Gifs Applet
+Comment=An applet for searching and copying gifs!
+Type=Application
+Icon=com.github.googilyboogily.gifs-applet
+Exec=gifs-applet %F
+Terminal=false
+StartupNotify=true
+Categories=COSMIC
+Keywords=COSMIC
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
+MimeType=
