@@ -14,9 +14,9 @@ impl AppModel {
     pub(in crate::app) fn handle_thumbnail_loaded(
         &mut self,
         id: String,
-        handle: cosmic::widget::image::Handle,
+        frames: crate::animated::Frames,
     ) {
-        self.thumbnails.insert(id, handle);
+        self.thumbnails.insert(id, frames);
     }
 
     pub(in crate::app) fn handle_thumbnail_failed(id: &str, msg: &str) {

@@ -13,7 +13,7 @@ impl AppModel {
     pub(super) fn panel_button_view(&self) -> Element<'_, Message> {
         self.core
             .applet
-            .icon_button("com.github.googilyboogily.gifs-applet")
+            .icon_button("com.github.googilyboogily.gif-search")
             .on_press(Message::TogglePopup)
             .into()
     }
@@ -62,12 +62,11 @@ impl AppModel {
                 .filter_map(|gif| {
                     self.thumbnails
                         .get(&gif.id)
-                        .cloned()
-                        .map(|handle| (gif.id.clone(), handle))
+                        .map(|frames| (gif.id.clone(), frames))
                 })
-                .map(|(id, handle)| {
+                .map(|(id, frames)| {
                     widget::mouse_area(
-                        widget::image(handle)
+                        crate::animated::animated_image(frames)
                             .width(110)
                             .height(110)
                             .content_fit(cosmic::iced::ContentFit::Cover),
@@ -111,10 +110,9 @@ impl AppModel {
             .spacing(8)
             .align_y(cosmic::iced::Alignment::Center);
 
-        let api_key_input =
-            widget::text_input(fl!("api-key-placeholder"), &self.api_key_input)
-                .on_input(Message::ApiKeyInput)
-                .password();
+        let api_key_input = widget::text_input(fl!("api-key-placeholder"), &self.api_key_input)
+            .on_input(Message::ApiKeyInput)
+            .password();
 
         let save_btn = widget::button::standard(fl!("save")).on_press(Message::SaveApiKey);
 

@@ -1,5 +1,5 @@
-name := 'gifs-applet'
-appid := 'com.github.googilyboogily.gifs-applet'
+name := 'gif-search'
+appid := 'com.github.googilyboogily.gif-search'
 
 rootdir := ''
 prefix := '/usr'
@@ -38,7 +38,7 @@ build-vendored *args: vendor-extract (build-release '--frozen --offline' args)
 
 # Runs a clippy check
 check *args:
-    cargo clippy --all-features {{args}}
+    cargo clippy {{args}}
 
 # Runs a clippy check with JSON message format
 check-json: (check '--message-format=json')

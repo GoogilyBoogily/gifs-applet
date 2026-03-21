@@ -20,7 +20,7 @@ pub enum Message {
     DebouncedSearch(String),
     SearchResults(Vec<GifData>),
     SearchError(String),
-    ThumbnailLoaded(String, cosmic::widget::image::Handle),
+    ThumbnailLoaded(String, crate::animated::Frames),
     ThumbnailFailed(String, String),
     CopyGif(String),
     GifDownloaded(String, Vec<u8>, String),

@@ -22,7 +22,7 @@ pub struct AppModel {
     /// Current GIF results (search or trending).
     pub(super) search_results: Vec<GifData>,
     /// Downloaded thumbnail images keyed by GIF id.
-    pub(super) thumbnails: HashMap<String, cosmic::widget::image::Handle>,
+    pub(super) thumbnails: HashMap<String, crate::animated::Frames>,
     /// Current search query bound to the text input.
     pub(super) search_query: String,
     /// Current error message (API failure, missing key, etc.).

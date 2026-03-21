@@ -16,7 +16,7 @@ pub struct GifData {
 #[derive(Debug, Clone, Deserialize)]
 pub struct GifImages {
     pub original: GifRendition,
-    pub fixed_height_still: GifRendition,
+    pub fixed_height_small: GifRendition,
 }
 
 #[derive(Debug, Clone, Deserialize)]

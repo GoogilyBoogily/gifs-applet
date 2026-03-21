@@ -25,7 +25,7 @@ impl AppModel {
             Message::DebouncedSearch(query) => return self.handle_debounced_search(query),
             Message::SearchResults(results) => return self.handle_search_results(results),
             Message::SearchError(msg) => self.handle_search_error(msg),
-            Message::ThumbnailLoaded(id, handle) => self.handle_thumbnail_loaded(id, handle),
+            Message::ThumbnailLoaded(id, frames) => self.handle_thumbnail_loaded(id, frames),
             Message::ThumbnailFailed(id, msg) => Self::handle_thumbnail_failed(&id, &msg),
             Message::CopyGif(id) => return self.handle_copy_gif(id),
             Message::GifDownloaded(_id, bytes, url) => {

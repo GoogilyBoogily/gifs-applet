@@ -86,13 +86,24 @@ impl AppModel {
             .iter()
             .map(|gif| {
                 let id = gif.id.clone();
-                let url = gif.images.fixed_height_still.url.clone();
+                let url = gif.images.fixed_height_small.url.clone();
                 cosmic::task::future(async move {
                     match api::download_image(&url).await {
-                        Ok(bytes) => Message::ThumbnailLoaded(
-                            id,
-                            cosmic::widget::image::Handle::from_bytes(bytes),
-                        ),
+                        Ok(bytes) => {
+                            let result = tokio::task::spawn_blocking(move || {
+                                crate::animated::Frames::from_gif_bytes(&bytes)
+                            })
+                            .await;
+                            match result {
+                                Ok(Ok(frames)) => Message::ThumbnailLoaded(id, frames),
+                                Ok(Err(e)) => {
+                                    Message::ThumbnailFailed(id, e.to_string())
+                                }
+                                Err(e) => {
+                                    Message::ThumbnailFailed(id, e.to_string())
+                                }
+                            }
+                        }
                         Err(e) => Message::ThumbnailFailed(id, e.to_string()),
                     }
                 })

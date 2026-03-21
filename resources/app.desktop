@@ -2,8 +2,8 @@
 Name=Gif Search
 Comment=Search and copy gifs right from an applet!
 Type=Application
-Icon=com.github.googilyboogily.gifs-applet
-Exec=gifs-applet %F
+Icon=com.github.googilyboogily.gif-search
+Exec=gif-search %F
 Terminal=false
 StartupNotify=true
 Categories=COSMIC
