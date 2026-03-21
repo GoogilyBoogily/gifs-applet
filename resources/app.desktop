@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Gifs Applet
-Comment=An applet for searching and copying gifs!
+Name=Gif Search
+Comment=Search and copy gifs right from an applet!
 Type=Application
 Icon=com.github.googilyboogily.gifs-applet
 Exec=gifs-applet %F

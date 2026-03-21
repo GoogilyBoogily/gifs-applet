@@ -1,0 +1,14 @@
+app-title = Gif Search
+about = About
+copy-success = Copied to clipboard!
+copy-failed = Failed to copy
+search-placeholder = Search GIFs...
+loading = Loading...
+empty-state = Type to search for GIFs
+no-results = No GIFs found
+powered-by-giphy = Powered by GIPHY
+needs-api-key = Set your GIPHY API key in the applet settings or GIPHY_API_KEY environment variable.
+settings-title = Settings
+api-key-label = GIPHY API Key
+api-key-placeholder = Enter your API key...
+save = Save

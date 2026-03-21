@@ -2,6 +2,7 @@
 
 mod api;
 mod app;
+mod clipboard;
 mod config;
 mod i18n;
 

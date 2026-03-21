@@ -1,6 +1,6 @@
-# Gifs Applet
+# COSMIC Gif Search Applet
 
-An applet for searching and copying gifs!
+Search and copy gifs right from an applet!
 
 ## Installation
 

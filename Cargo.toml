@@ -1,16 +1,28 @@
 [package]
-name = "gifs-applet"
+name = "gifs-search"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-description = "An applet for searching and copying gifs!"
+description = "Search and copy gifs right from an applet!"
 repository = "https://github.com/GoogilyBoogily/gifs-applet"
 
 [dependencies]
 i18n-embed-fl = "0.10"
 rust-embed = "8.7.2"
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "rustls-tls",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
 tokio = { version = "1.48.0", features = ["full"] }
 tracing = "0.1"
+wl-clipboard-rs = "0.9"
+image = { version = "0.25", default-features = false, features = [
+    "gif",
+    "png",
+] }
 
 [dependencies.i18n-embed]
 version = "0.16"
@@ -40,3 +52,51 @@ features = [
 # libcosmic = { path = "../libcosmic" }
 # cosmic-config = { path = "../libcosmic/cosmic-config" }
 # cosmic-theme = { path = "../libcosmic/cosmic-theme" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+# Enable lint groups (priority -1 so individual overrides win)
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+
+# Pedantic allows — too noisy or inapplicable
+module_name_repetitions = "allow"
+struct_excessive_bools = "allow"
+too_many_lines = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+doc_markdown = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# Nursery allows — false positives or inapplicable
+future_not_send = "allow"
+missing_const_for_fn = "allow"
+option_if_let_else = "allow"
+
+# Cargo allows — noisy with git deps
+multiple_crate_versions = "allow"
+
+# Restriction lints — individually enabled for real value
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+clone_on_ref_ptr = "warn"
+str_to_string = "warn"
+# cargo metadata — not publishing to crates.io
+cargo_common_metadata = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 2
